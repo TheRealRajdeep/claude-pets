@@ -1,0 +1,6 @@
+{
+  "name": "claude-pets",
+  "owner": { "name": "TheRealRajdeep" },
+  "description": "Pixel pets for the Claude Code prompt bar",
+  "plugins": [{ "name": "dog-mode", "source": "./" }]
+}
