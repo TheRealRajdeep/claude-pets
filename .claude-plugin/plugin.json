@@ -1,7 +1,7 @@
 {
   "name": "dog-mode",
-  "version": "0.1.0",
-  "description": "Cute pixel dogs that stroll across the bar above your Claude Code prompt, like Colab's corgi mode. /dogs on|off",
+  "version": "0.2.0",
+  "description": "Pixel dogs and cats that stroll across the bar above your Claude Code prompt, like Colab's corgi and kitty mode. /pets dogs|cats|both|on|off",
   "author": { "name": "TheRealRajdeep" },
   "license": "MIT",
   "repository": "https://github.com/TheRealRajdeep/claude-pets",

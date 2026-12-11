@@ -1,12 +1,14 @@
-# claude-pets: dog mode for Claude Code
+# claude-pets: dogs and cats for Claude Code
 
-Little pixel dogs that stroll across the bar above your Claude Code prompt, the way the corgis and kitties do in Google Colab's pet mode.
+Little pixel dogs and cats that stroll across the bar above your Claude Code prompt, the way the corgis and kitties do in Google Colab's pet mode.
 
 ![Three pixel dogs walking above the Claude Code prompt](assets/screenshot.png)
 
-- A corgi, a chocolate pup and a white pup (fewer in narrow terminals).
-- Each one walks in from one edge, crosses the bar, and walks off the other side. Some stop halfway to wag their tails.
-- After leaving, a dog comes back 5 to 20 seconds later from a random side.
+- Dogs: a corgi, a chocolate pup and a white pup.
+- Cats: an orange tabby, a black cat with green eyes and a grey tabby.
+- Up to 4 pets at once, fewer in narrow terminals.
+- Each one walks in from one edge, crosses the bar, and walks off the other side. Some stop halfway to wag or sway their tails.
+- After leaving, a pet comes back 5 to 20 seconds later from a random side.
 - They walk faster while Claude is working.
 
 ## Install
@@ -17,7 +19,7 @@ At the prompt of a Claude Code terminal session:
 /plugin install dog-mode --marketplace TheRealRajdeep/claude-pets
 ```
 
-Answer `y` to add the marketplace, then press Enter to pick the user scope. The dogs show up right away.
+Answer `y` to add the marketplace, then press Enter to pick the user scope. The pets show up right away.
 
 From a shell:
 
@@ -31,17 +33,19 @@ In the desktop app, where `/plugin` does not run: click **+** next to the prompt
 
 | Command | What it does |
 | --- | --- |
-| `/dogs on` | Turn dog mode on |
-| `/dogs off` | Turn dog mode off |
-| `/dogs` | Switch between on and off |
+| `/pets both` | Dogs and cats (the default) |
+| `/pets dogs` | Dogs only |
+| `/pets cats` | Cats only |
+| `/pets off` | Hide the pets |
+| `/pets on` | Show them again |
 
-The setting is remembered across sessions. Dog mode starts on.
+`/dogs on`, `/dogs off` and `/dogs` still work too. Your choice is remembered across sessions.
 
 ## Notes
 
-- The dogs are drawn in the terminal with half-block characters, so they look like pixel art in any terminal, Windows Terminal included.
-- The band above the prompt keeps its 4 rows while no dog is on screen, so the prompt doesn't jump around.
-- To restyle the dogs, edit the text grids and colour palettes near the top of `hooks/register.tsx`.
+- The pets are drawn in the terminal with half-block characters, so they look like pixel art in any terminal, Windows Terminal included.
+- The band above the prompt keeps its 4 rows while no pet is on screen, so the prompt doesn't jump around.
+- To restyle the pets, edit the text grids and colour palettes near the top of `hooks/register.tsx`.
 
 ## License
 
