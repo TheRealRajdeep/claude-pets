@@ -7,7 +7,7 @@ Little pixel dogs and cats that stroll across the bar above your Claude Code pro
 - Dogs: a corgi, a chocolate pup and a white pup.
 - Cats: an orange tabby, a black cat with green eyes and a grey tabby.
 - Up to 4 pets at once, fewer in narrow terminals.
-- Each one walks in from one edge, crosses the bar, and walks off the other side. Some stop halfway to wag or sway their tails.
+- Each one walks in from one edge, crosses the bar, and walks off the other side. Now and then, at random, one stops to sit for a few seconds, wiggling its tail, or to wag its tail.
 - After leaving, a pet comes back 5 to 20 seconds later from a random side.
 - They walk faster while Claude is working.
 

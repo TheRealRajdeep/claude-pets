@@ -50,7 +50,28 @@ function withRows(rows: string[], changes: Record<number, string>): string[] {
   return out
 }
 
-type Frames = { walkA: string[]; walkB: string[]; idleA: string[]; idleB: string[] }
+type Frames = { walkA: string[]; walkB: string[]; idleA: string[]; idleB: string[]; sitA: string[]; sitB: string[] }
+
+const DOG_SIT = [
+  '..........o..o.',
+  '..........oooo.',
+  '..........okoo.',
+  '.........ooowwk',
+  '.......ooooowp.',
+  '......oooooww..',
+  '.....oooooo.ww.',
+  '.ooooooowww.ww.',
+]
+const CAT_SIT = [
+  '..........o..o.',
+  '..........oooo.',
+  '..........okoo.',
+  '..........ooop.',
+  '.........oooo..',
+  '........odooo..',
+  '....o..oodooo..',
+  '....oooooodooo.',
+]
 
 const DOG_WALK_A = [...DOG_BODY, ...DOG_LEGS_A]
 const DOG: Frames = {
@@ -59,6 +80,9 @@ const DOG: Frames = {
   idleA: DOG_WALK_A,
   // tail up for the wag
   idleB: withRows(DOG_WALK_A, { 1: 'o', 2: '.o', 3: '..' }),
+  sitA: DOG_SIT,
+  // tail tip flicks up
+  sitB: withRows(DOG_SIT, { 6: '.o...', 7: '..o' }),
 }
 
 const CAT_WALK_A = [...CAT_BODY, ...CAT_LEGS_A]
@@ -68,6 +92,9 @@ const CAT: Frames = {
   idleA: CAT_WALK_A,
   // tail sways upright
   idleB: withRows(CAT_WALK_A, { 0: '.o', 1: '.o' }),
+  sitA: CAT_SIT,
+  // tail tip curls the other way
+  sitB: withRows(CAT_SIT, { 6: '...o.' }),
 }
 
 type Palette = Record<string, number>
@@ -87,10 +114,9 @@ type Dog = {
   x: number
   dir: 1 | -1
   speed: number
-  // walk: crossing the screen; wag: a short stop on the way; away: off screen, waiting to come back
-  mode: 'walk' | 'wag' | 'away'
+  // walk: crossing the screen; wag and sit: a pause on the way; away: off screen, waiting to come back
+  mode: 'walk' | 'wag' | 'sit' | 'away'
   modeTicks: number
-  hasStopped: boolean
   palette: Palette
   step: number
 }
@@ -98,6 +124,9 @@ type Dog = {
 // at 33ms a tick: 30 ticks is about a second
 const AWAY_MIN = 150
 const AWAY_MAX = 600
+// a pet walking on screen pauses about once every 8 seconds, never twice within 2
+const PAUSE_CHANCE = 1 / 240
+const PAUSE_GAP = 60
 
 function rand(min: number, max: number) {
   return min + Math.random() * (max - min)
@@ -117,7 +146,6 @@ function makeDogs(width: number, which: PetKind): Dog[] {
     mode: 'away',
     // the first pet shows up almost at once, the others trickle in after it
     modeTicks: i === 0 ? 15 : Math.floor(rand(90, 400) * i),
-    hasStopped: false,
     step: Math.floor(rand(0, 8)),
   }))
 }
@@ -127,9 +155,7 @@ function enter(dog: Dog, width: number) {
   dog.x = dog.dir === 1 ? -SPRITE_W : width
   dog.speed = rand(0.3, 0.5)
   dog.mode = 'walk'
-  dog.hasStopped = false
-  // where along the walk it may stop to wag, if it does
-  dog.modeTicks = Math.floor(rand(0.3, 0.7) * (width + SPRITE_W) / dog.speed)
+  dog.modeTicks = 0
 }
 
 function stepDogs(dogs: Dog[], width: number, isWorking: boolean) {
@@ -142,7 +168,7 @@ function stepDogs(dogs: Dog[], width: number, isWorking: boolean) {
       continue
     }
 
-    if (dog.mode === 'wag') {
+    if (dog.mode === 'wag' || dog.mode === 'sit') {
       if (dog.modeTicks <= 0) dog.mode = 'walk'
       continue
     }
@@ -154,10 +180,14 @@ function stepDogs(dogs: Dog[], width: number, isWorking: boolean) {
       dog.modeTicks = Math.floor(rand(AWAY_MIN, AWAY_MAX))
       continue
     }
+    // now and then, at random, stop: sit for a while or wag the tail.
+    // modeTicks below zero counts the steps since the last pause, so pauses are spread out.
     const isOnScreen = dog.x >= 0 && dog.x <= width - SPRITE_W
-    if (!dog.hasStopped && dog.modeTicks <= 0 && isOnScreen) {
-      dog.hasStopped = true
-      if (Math.random() < 0.5) {
+    if (isOnScreen && dog.modeTicks < -PAUSE_GAP && Math.random() < PAUSE_CHANCE) {
+      if (Math.random() < 0.55) {
+        dog.mode = 'sit'
+        dog.modeTicks = Math.floor(rand(60, 210))
+      } else {
         dog.mode = 'wag'
         dog.modeTicks = Math.floor(rand(40, 100))
       }
@@ -167,6 +197,7 @@ function stepDogs(dogs: Dog[], width: number, isWorking: boolean) {
 
 function spriteFor(dog: Dog): string[] {
   const f = dog.frames
+  if (dog.mode === 'sit') return Math.floor(dog.step / 5) % 2 ? f.sitB : f.sitA
   if (dog.mode === 'wag') return Math.floor(dog.step / 5) % 2 ? f.idleB : f.idleA
   return Math.floor(dog.step / 4) % 2 ? f.walkB : f.walkA
 }
