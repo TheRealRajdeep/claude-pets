@@ -2,7 +2,7 @@
 
 Little pixel dogs and cats that stroll across the bar above your Claude Code prompt, the way the corgis and kitties do in Google Colab's pet mode.
 
-![Three pixel dogs walking above the Claude Code prompt](assets/screenshot.png)
+![claude-pets: pixel dogs and cats for your Claude Code prompt](assets/banner.png)
 
 - Dogs: a corgi, a chocolate pup and a white pup.
 - Cats: an orange tabby, a black cat with green eyes and a grey tabby.
