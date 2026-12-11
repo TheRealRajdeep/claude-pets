@@ -2,6 +2,8 @@
 
 Little pixel dogs that stroll across the bar above your Claude Code prompt, the way the corgis and kitties do in Google Colab's pet mode.
 
+![Three pixel dogs walking above the Claude Code prompt](assets/screenshot.png)
+
 - A corgi, a chocolate pup and a white pup (fewer in narrow terminals).
 - Each one walks in from one edge, crosses the bar, and walks off the other side. Some stop halfway to wag their tails.
 - After leaving, a dog comes back 5 to 20 seconds later from a random side.
